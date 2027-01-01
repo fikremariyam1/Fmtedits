@@ -436,7 +436,7 @@ function LandscapeProjectCard({
         <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-[10px] font-mono text-white/70">
           <span className="bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 uppercase text-[9px] flex items-center space-x-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-studio-cyan animate-pulse" />
-            <span>PLAY FULL DOCUMENTARY</span>
+            <span>{project.category.includes('DOCUMENTARY') ? 'PLAY FULL DOCUMENTARY' : 'PLAY FULL VIDEO'}</span>
           </span>
           <span className="bg-black/70 backdrop-blur-md p-1.5 rounded-full border border-white/10">
             <Maximize2 className="w-3 h-3" />
