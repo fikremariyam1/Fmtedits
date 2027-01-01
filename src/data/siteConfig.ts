@@ -140,6 +140,26 @@ export const siteConfig = {
     duration: '00:45',
     aspect: '9:16 Vertical / Master Cut',
   },
+  clients: [
+    {
+      name: 'Yonile Communications',
+      logo: '/images/clients/yonile-communications.png',
+      category: 'Communications',
+      featured: true,
+    },
+    {
+      name: 'KhilX Academy',
+      logo: '/images/clients/khilx-academy.webp',
+      category: 'Education & Academy',
+      featured: false,
+    },
+    {
+      name: 'Aymen Asfaw',
+      handle: '@aymenasfaw',
+      category: 'Documentary & YouTube',
+      featured: false,
+    },
+  ],
   faqs: [
     {
       question: 'How much does video editing cost in Ethiopia?',

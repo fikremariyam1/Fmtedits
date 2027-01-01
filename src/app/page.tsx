@@ -1,4 +1,5 @@
 import Hero from '@/components/sections/Hero';
+import ClientsSection from '@/components/sections/ClientsSection';
 import Showreel from '@/components/sections/Showreel';
 import SelectedWork from '@/components/sections/SelectedWork';
 import BeforeAfterSection from '@/components/sections/BeforeAfterSection';
@@ -37,6 +38,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(showreelVideoSchema) }}
       />
       <Hero />
+      <ClientsSection />
       <Showreel />
       <SelectedWork />
       <BeforeAfterSection />
