@@ -8,12 +8,19 @@ const projectTypes = ['YouTube / Long-Form', 'Short-Form / 9:16', 'Documentary',
 const budgets = ['< $500', '$500–$1.5k', '$1.5k–$5k', '$5k–$15k', '$15k+'];
 
 export default function ContactSection() {
-  const [form, setForm] = useState({ name: '', email: '', projectType: '', budget: '', message: '', timeline: '' });
+  const [form, setForm] = useState({ name: '', email: '', projectTypes: [] as string[], budget: '', message: '', timeline: '' });
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
-  const handleSelect = (field: string, value: string) => setForm(f => ({ ...f, [field]: f[field as keyof typeof f] === value ? '' : value }));
+  const handleSelect = (field: 'budget', value: string) => setForm(f => ({ ...f, [field]: f[field] === value ? '' : value }));
+  const handleToggleProjectType = (value: string) =>
+    setForm(f => ({
+      ...f,
+      projectTypes: f.projectTypes.includes(value)
+        ? f.projectTypes.filter(item => item !== value)
+        : [...f.projectTypes, value],
+    }));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -139,20 +146,34 @@ export default function ContactSection() {
 
         <form onSubmit={handleSubmit} className="lg:col-span-8 flex flex-col space-y-5 sm:space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {[{ name: 'name', label: 'FULL NAME', placeholder: 'Your name', type: 'text' }, { name: 'email', label: 'EMAIL ADDRESS', placeholder: 'hello@example.com', type: 'email' }].map((f) => (
+            {([{ name: 'name', label: 'FULL NAME', placeholder: 'Your name', type: 'text' }, { name: 'email', label: 'EMAIL ADDRESS', placeholder: 'hello@example.com', type: 'email' }] as const).map((f) => (
               <div key={f.name} className="flex flex-col space-y-2">
                 <label className="font-mono text-[11px] text-white/50 tracking-widest uppercase">{f.label} *</label>
-                <input required type={f.type} name={f.name} value={form[f.name as keyof typeof form]} onChange={handleChange} placeholder={f.placeholder} className="w-full bg-surface/60 border border-white/[0.12] focus:border-studio-cyan/50 rounded-xl px-4 py-3.5 sm:py-4 text-white font-sans text-base sm:text-sm placeholder-white/30 outline-none transition-colors duration-200" />
+                <input required type={f.type} name={f.name} value={form[f.name]} onChange={handleChange} placeholder={f.placeholder} className="w-full bg-surface/60 border border-white/[0.12] focus:border-studio-cyan/50 rounded-xl px-4 py-3.5 sm:py-4 text-white font-sans text-base sm:text-sm placeholder-white/30 outline-none transition-colors duration-200" />
               </div>
             ))}
           </div>
 
           <div className="flex flex-col space-y-2">
-            <label className="font-mono text-[11px] text-white/50 tracking-widest uppercase">PROJECT TYPE</label>
+            <div className="flex items-center justify-between gap-2">
+              <label className="font-mono text-[11px] text-white/50 tracking-widest uppercase">PROJECT TYPE</label>
+              <span className="font-mono text-[10px] text-white/35 uppercase tracking-wider">Select all that apply</span>
+            </div>
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
-              {projectTypes.map((pt) => (
-                <button key={pt} type="button" onClick={() => handleSelect('projectType', pt)} className={`font-mono text-[10px] sm:text-[11px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border transition-all duration-150 uppercase tracking-wide ${form.projectType === pt ? 'bg-studio-cyan text-black border-studio-cyan font-bold' : 'bg-transparent text-white/60 border-white/15 hover:border-white/40'}`}>{pt}</button>
-              ))}
+              {projectTypes.map((pt) => {
+                const isSelected = form.projectTypes.includes(pt);
+                return (
+                  <button
+                    key={pt}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => handleToggleProjectType(pt)}
+                    className={`font-mono text-[10px] sm:text-[11px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border transition-all duration-150 uppercase tracking-wide ${isSelected ? 'bg-studio-cyan text-black border-studio-cyan font-bold' : 'bg-transparent text-white/60 border-white/15 hover:border-white/40'}`}
+                  >
+                    {pt}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
