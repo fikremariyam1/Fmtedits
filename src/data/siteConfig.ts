@@ -142,10 +142,19 @@ export const siteConfig = {
   },
   clients: [
     {
+      name: 'Yonas Moh',
+      handle: '@yonasmoh',
+      logo: '/images/clients/yonas-moh.jpg',
+      isPortrait: true,
+      category: 'YouTube & Long-Form',
+      status: 'Currently Working Here',
+      featured: true,
+    },
+    {
       name: 'Yonile Communications',
       logo: '/images/clients/yonile-communications.png',
       category: 'Communications',
-      featured: true,
+      featured: false,
     },
     {
       name: 'KhilX Academy',

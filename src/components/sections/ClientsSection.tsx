@@ -7,8 +7,10 @@ interface ClientItem {
   name: string;
   logo?: string;
   logoBg?: 'light' | 'dark';
+  isPortrait?: boolean;
   handle?: string;
   category: string;
+  status?: string;
   featured: boolean;
 }
 
@@ -43,14 +45,62 @@ export default function ClientsSection() {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: idx * 0.08 }}
+            transition={{ duration: 0.45, delay: idx * 0.06 }}
             className={`group relative rounded-2xl p-5 sm:p-6 border transition-all duration-300 flex flex-col justify-between gap-4 ${
               client.featured
-                ? 'bg-surface/60 border-studio-cyan/30 hover:border-studio-cyan/60 shadow-[0_0_30px_rgba(0,194,203,0.08)]'
+                ? 'sm:col-span-2 lg:col-span-3 bg-surface/60 border-studio-cyan/40 hover:border-studio-cyan/70 shadow-[0_0_35px_rgba(0,194,203,0.1)]'
                 : 'bg-surface/40 border-white/[0.08] hover:border-white/20'
             }`}
           >
-            {client.logo ? (
+            {client.featured ? (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 w-full">
+                <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+                  {client.logo && (
+                    <div
+                      className={`shrink-0 overflow-hidden shadow-lg ${
+                        client.isPortrait
+                          ? 'w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-studio-cyan/60 bg-surface'
+                          : `rounded-xl px-5 py-2.5 h-20 flex items-center justify-center border ${
+                              client.logoBg === 'dark'
+                                ? 'bg-black border-white/15'
+                                : 'bg-white border-white/10'
+                            }`
+                      }`}
+                    >
+                      <img
+                        src={client.logo}
+                        alt={client.isPortrait ? client.name : `${client.name} logo`}
+                        className={
+                          client.isPortrait
+                            ? 'w-full h-full object-cover object-top'
+                            : 'max-h-14 w-auto max-w-full object-contain'
+                        }
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-col space-y-1 min-w-0">
+                    <span className="font-mono text-[10px] tracking-widest uppercase text-studio-cyan">
+                      {String(idx + 1).padStart(2, '0')} // FEATURED CLIENT
+                    </span>
+                    <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight truncate">
+                      {client.name}
+                    </h3>
+                    <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/50">
+                      {client.handle && <span className="text-white/75">{client.handle}</span>}
+                      {client.handle && <span className="text-white/25">•</span>}
+                      <span className="uppercase tracking-wider">{client.category}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {client.status && (
+                  <div className="self-start sm:self-center shrink-0 inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-emerald-500/10 border border-emerald-400/35 text-emerald-400 font-mono text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                    <span>{client.status}</span>
+                  </div>
+                )}
+              </div>
+            ) : client.logo ? (
               <div className="flex flex-col space-y-4 w-full">
                 <div
                   className={`rounded-xl px-5 py-2 h-20 flex items-center justify-center shrink-0 shadow-sm border ${
@@ -61,26 +111,26 @@ export default function ClientsSection() {
                 >
                   <img
                     src={client.logo}
-                    alt={`${client.name} logo`}
-                    className="max-h-16 w-auto max-w-full object-contain"
+                    alt={client.isPortrait ? client.name : `${client.name} logo`}
+                    className={
+                      client.isPortrait
+                        ? 'h-16 w-16 rounded-full object-cover object-top'
+                        : 'max-h-16 w-auto max-w-full object-contain'
+                    }
                   />
                 </div>
                 <div className="flex flex-col space-y-1 min-w-0">
-                  <span
-                    className={`font-mono text-[10px] tracking-widest uppercase ${
-                      client.featured
-                        ? 'text-studio-cyan'
-                        : 'text-white/40 group-hover:text-studio-cyan transition-colors'
-                    }`}
-                  >
-                    {String(idx + 1).padStart(2, '0')} // {client.featured ? 'FEATURED CLIENT' : 'CLIENT'}
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-white/40 group-hover:text-studio-cyan transition-colors">
+                    {String(idx + 1).padStart(2, '0')} // CLIENT
                   </span>
                   <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight truncate">
                     {client.name}
                   </h3>
-                  <span className="font-mono text-[11px] text-white/50 uppercase tracking-wider">
-                    {client.category}
-                  </span>
+                  <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/50">
+                    {client.handle && <span className="text-white/70">{client.handle}</span>}
+                    {client.handle && <span className="text-white/25">•</span>}
+                    <span className="uppercase tracking-wider">{client.category}</span>
+                  </div>
                 </div>
               </div>
             ) : (
@@ -98,9 +148,7 @@ export default function ClientsSection() {
                     {client.name}
                   </h3>
                   <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/50">
-                    {client.handle && (
-                      <span className="text-white/70">{client.handle}</span>
-                    )}
+                    {client.handle && <span className="text-white/70">{client.handle}</span>}
                     {client.handle && <span className="text-white/25">•</span>}
                     <span className="uppercase tracking-wider">{client.category}</span>
                   </div>
