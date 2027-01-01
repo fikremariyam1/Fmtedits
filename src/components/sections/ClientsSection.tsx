@@ -46,33 +46,23 @@ export default function ClientsSection() {
             transition={{ duration: 0.45, delay: idx * 0.08 }}
             className={`group relative rounded-2xl p-5 sm:p-6 border transition-all duration-300 flex flex-col justify-between gap-4 ${
               client.featured
-                ? 'sm:col-span-2 lg:col-span-2 bg-surface/60 border-studio-cyan/30 hover:border-studio-cyan/60 shadow-[0_0_30px_rgba(0,194,203,0.08)]'
+                ? 'bg-surface/60 border-studio-cyan/30 hover:border-studio-cyan/60 shadow-[0_0_30px_rgba(0,194,203,0.08)]'
                 : 'bg-surface/40 border-white/[0.08] hover:border-white/20'
             }`}
           >
             {client.logo ? (
-              <div
-                className={`flex w-full ${
-                  client.featured
-                    ? 'flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 h-full'
-                    : 'flex-col space-y-4'
-                }`}
-              >
+              <div className="flex flex-col space-y-4 w-full">
                 <div
-                  className={`rounded-xl px-5 h-20 flex items-center justify-center shrink-0 shadow-sm border ${
+                  className={`rounded-xl px-5 py-2 h-20 flex items-center justify-center shrink-0 shadow-sm border ${
                     client.logoBg === 'dark'
                       ? 'bg-black border-white/15'
                       : 'bg-white border-white/10'
-                  } ${
-                    client.featured ? 'py-3.5 sm:h-24 sm:px-7 sm:min-w-[240px]' : 'py-2'
                   }`}
                 >
                   <img
                     src={client.logo}
                     alt={`${client.name} logo`}
-                    className={`w-auto max-w-full object-contain ${
-                      client.featured ? 'max-h-12 sm:max-h-14' : 'max-h-16'
-                    }`}
+                    className="max-h-16 w-auto max-w-full object-contain"
                   />
                 </div>
                 <div className="flex flex-col space-y-1 min-w-0">

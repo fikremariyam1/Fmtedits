@@ -172,6 +172,13 @@ export const siteConfig = {
       category: 'Media & YouTube',
       featured: false,
     },
+    {
+      name: 'Empowerers',
+      logo: '/images/clients/empowerers.png',
+      logoBg: 'dark',
+      category: 'Client',
+      featured: false,
+    },
   ],
   faqs: [
     {
