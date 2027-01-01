@@ -155,16 +155,20 @@ export const siteConfig = {
     },
     {
       name: 'Fuad TechTips',
+      logo: '/images/clients/fuad-techtips.png',
+      logoBg: 'dark',
       category: 'Tech & Content',
       featured: false,
     },
     {
-      name: 'Hyssop',
-      category: 'Business & Trade',
+      name: 'Hyssop Interiors',
+      logo: '/images/clients/hyssop-interiors.png',
+      category: 'Interior Design & Architecture',
       featured: false,
     },
     {
       name: 'Bete Tekle',
+      logo: '/images/clients/bete-tekle.png',
       category: 'Media & YouTube',
       featured: false,
     },

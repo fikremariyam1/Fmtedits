@@ -6,12 +6,13 @@ import { siteConfig } from '@/data/siteConfig';
 interface ClientItem {
   name: string;
   logo?: string;
+  logoBg?: 'light' | 'dark';
   handle?: string;
   category: string;
   featured: boolean;
 }
 
-const clients: ClientItem[] = siteConfig.clients;
+const clients: ClientItem[] = siteConfig.clients as ClientItem[];
 
 export default function ClientsSection() {
   return (
@@ -58,15 +59,19 @@ export default function ClientsSection() {
                 }`}
               >
                 <div
-                  className={`bg-white rounded-xl px-5 py-3.5 h-20 flex items-center justify-center shrink-0 shadow-sm border border-white/10 ${
-                    client.featured ? 'sm:h-24 sm:px-7 sm:min-w-[240px]' : ''
+                  className={`rounded-xl px-5 h-20 flex items-center justify-center shrink-0 shadow-sm border ${
+                    client.logoBg === 'dark'
+                      ? 'bg-black border-white/15'
+                      : 'bg-white border-white/10'
+                  } ${
+                    client.featured ? 'py-3.5 sm:h-24 sm:px-7 sm:min-w-[240px]' : 'py-2'
                   }`}
                 >
                   <img
                     src={client.logo}
                     alt={`${client.name} logo`}
                     className={`w-auto max-w-full object-contain ${
-                      client.featured ? 'max-h-12 sm:max-h-14' : 'max-h-12'
+                      client.featured ? 'max-h-12 sm:max-h-14' : 'max-h-16'
                     }`}
                   />
                 </div>
