@@ -154,9 +154,18 @@ export const siteConfig = {
       featured: false,
     },
     {
-      name: 'Aymen Asfaw',
-      handle: '@aymenasfaw',
-      category: 'Documentary & YouTube',
+      name: 'Fuad TechTips',
+      category: 'Tech & Content',
+      featured: false,
+    },
+    {
+      name: 'Hyssop',
+      category: 'Business & Trade',
+      featured: false,
+    },
+    {
+      name: 'Bete Tekle',
+      category: 'Media & YouTube',
       featured: false,
     },
   ],

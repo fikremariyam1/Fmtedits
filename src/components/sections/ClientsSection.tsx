@@ -3,6 +3,16 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { siteConfig } from '@/data/siteConfig';
 
+interface ClientItem {
+  name: string;
+  logo?: string;
+  handle?: string;
+  category: string;
+  featured: boolean;
+}
+
+const clients: ClientItem[] = siteConfig.clients;
+
 export default function ClientsSection() {
   return (
     <section
@@ -21,12 +31,12 @@ export default function ClientsSection() {
           </h2>
         </div>
         <span className="font-mono text-[10px] sm:text-xs text-white/40 uppercase tracking-widest">
-          {String(siteConfig.clients.length).padStart(2, '0')} // SELECTED CLIENTS
+          {String(clients.length).padStart(2, '0')} // SELECTED CLIENTS
         </span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        {siteConfig.clients.map((client, idx) => (
+        {clients.map((client, idx) => (
           <motion.div
             key={client.name}
             initial={{ opacity: 0, y: 16 }}
@@ -35,17 +45,29 @@ export default function ClientsSection() {
             transition={{ duration: 0.45, delay: idx * 0.08 }}
             className={`group relative rounded-2xl p-5 sm:p-6 border transition-all duration-300 flex flex-col justify-between gap-4 ${
               client.featured
-                ? 'bg-surface/60 border-studio-cyan/30 hover:border-studio-cyan/60 shadow-[0_0_30px_rgba(0,194,203,0.08)]'
+                ? 'sm:col-span-2 lg:col-span-2 bg-surface/60 border-studio-cyan/30 hover:border-studio-cyan/60 shadow-[0_0_30px_rgba(0,194,203,0.08)]'
                 : 'bg-surface/40 border-white/[0.08] hover:border-white/20'
             }`}
           >
             {client.logo ? (
-              <div className="flex flex-col space-y-4 w-full">
-                <div className="bg-white rounded-xl px-5 py-3.5 h-20 flex items-center justify-center shrink-0 shadow-sm border border-white/10">
+              <div
+                className={`flex w-full ${
+                  client.featured
+                    ? 'flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 h-full'
+                    : 'flex-col space-y-4'
+                }`}
+              >
+                <div
+                  className={`bg-white rounded-xl px-5 py-3.5 h-20 flex items-center justify-center shrink-0 shadow-sm border border-white/10 ${
+                    client.featured ? 'sm:h-24 sm:px-7 sm:min-w-[240px]' : ''
+                  }`}
+                >
                   <img
                     src={client.logo}
                     alt={`${client.name} logo`}
-                    className="max-h-12 w-auto max-w-full object-contain"
+                    className={`w-auto max-w-full object-contain ${
+                      client.featured ? 'max-h-12 sm:max-h-14' : 'max-h-12'
+                    }`}
                   />
                 </div>
                 <div className="flex flex-col space-y-1 min-w-0">
@@ -81,10 +103,10 @@ export default function ClientsSection() {
                     {client.name}
                   </h3>
                   <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/50">
-                    {'handle' in client && client.handle && (
+                    {client.handle && (
                       <span className="text-white/70">{client.handle}</span>
                     )}
-                    {'handle' in client && client.handle && <span className="text-white/25">•</span>}
+                    {client.handle && <span className="text-white/25">•</span>}
                     <span className="uppercase tracking-wider">{client.category}</span>
                   </div>
                 </div>
